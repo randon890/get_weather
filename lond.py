@@ -1,7 +1,11 @@
 import requests
 from say import say
-def get_weather(city):
 
+
+def get_weather(city):
+    """
+    функция получает погоду по API
+    """  
     response = requests.get(f"https://wttr.in/{city}?format=j1")
     if response.status_code == 200:
         data = response.json()
@@ -12,5 +16,7 @@ def get_weather(city):
         return f"сейчас в {city} температура {temp} влажность {humidity} погодные условия {desc}"
     else:
         return "произшла ошибка"
+
+
 text = get_weather("london")
 say(125, 1.0, 0, text)
